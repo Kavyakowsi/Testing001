@@ -1,46 +1,33 @@
 @echo off
-setlocal EnableExtensions
+setlocal
 
 echo ==========================================
 echo       HTML DEPLOYMENT STARTED
 echo ==========================================
 
-set "SOURCE=%~dp0"
+set "SOURCE=C:\Users\kavya.s1\.jenkins\workspace\pip-test"
 set "DESTINATION=D:\Jenkinssss\deployed"
 
-echo Source:
-echo %SOURCE%
-
-echo Destination:
-echo %DESTINATION%
-
+echo Source: %SOURCE%
+echo Destination: %DESTINATION%
 echo.
 echo Copying latest code...
 echo.
 
-if not exist "%DESTINATION%" (
-    echo Creating destination directory...
-    mkdir "%DESTINATION%"
-)
+if not exist "%DESTINATION%" mkdir "%DESTINATION%"
 
 robocopy "%SOURCE%" "%DESTINATION%" /E /XD ".git" /XF "deploy.bat" "Jenkinsfile" "deploy-exclude.txt"
 
-set "RC=%ERRORLEVEL%"
-
-echo.
-
-if %RC% LEQ 7 (
-    echo ==========================================
-    echo       HTML DEPLOYMENT COMPLETED
-    echo ==========================================
-    echo Robocopy exit code: %RC%
-    echo ==========================================
-    exit /b 0
-) else (
+if errorlevel 8 (
+    echo.
     echo ==========================================
     echo       HTML DEPLOYMENT FAILED
     echo ==========================================
-    echo Robocopy exit code: %RC%
-    echo ==========================================
     exit /b 1
 )
+
+echo.
+echo ==========================================
+echo       HTML DEPLOYMENT COMPLETED
+echo ==========================================
+exit /b 0
