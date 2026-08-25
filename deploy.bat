@@ -15,15 +15,13 @@ echo Destination:
 echo %DESTINATION%
 
 echo.
+echo Copying latest code...
+echo.
 
-REM Create destination if it does not exist
 if not exist "%DESTINATION%" (
     echo Creating destination directory...
     mkdir "%DESTINATION%"
 )
-
-echo Copying latest code...
-echo.
 
 robocopy "%SOURCE%" "%DESTINATION%" /E /XD ".git" /XF "deploy.bat" "Jenkinsfile" "deploy-exclude.txt"
 
