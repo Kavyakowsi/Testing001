@@ -1,5 +1,5 @@
 @echo off
-setlocal
+setlocal EnableExtensions
 
 echo ==========================================
 echo       HTML DEPLOYMENT STARTED
@@ -14,26 +14,35 @@ echo %SOURCE%
 echo Destination:
 echo %DESTINATION%
 
+echo.
+
+REM Create destination if it does not exist
 if not exist "%DESTINATION%" (
     echo Creating destination directory...
     mkdir "%DESTINATION%"
 )
 
-echo.
 echo Copying latest code...
+echo.
 
-robocopy "%SOURCE%" "%DESTINATION%" /E /XD ".git" ".git@*" /XF "deploy.bat" "Jenkinsfile" "deploy-exclude.txt"
+robocopy "%SOURCE%" "%DESTINATION%" /E /XD ".git" /XF "deploy.bat" "Jenkinsfile" "deploy-exclude.txt"
 
-if %ERRORLEVEL% LEQ 7 (
-    echo.
+set "RC=%ERRORLEVEL%"
+
+echo.
+
+if %RC% LEQ 7 (
     echo ==========================================
     echo       HTML DEPLOYMENT COMPLETED
     echo ==========================================
+    echo Robocopy exit code: %RC%
+    echo ==========================================
     exit /b 0
 ) else (
-    echo.
     echo ==========================================
     echo       HTML DEPLOYMENT FAILED
+    echo ==========================================
+    echo Robocopy exit code: %RC%
     echo ==========================================
     exit /b 1
 )
